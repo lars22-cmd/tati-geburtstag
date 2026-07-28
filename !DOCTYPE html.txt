@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Tati ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #402040, #120015);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(white 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: .15;
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+#countdown {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.gift {
+    width: 180px;
+    height: 150px;
+    margin: auto;
+    background: linear-gradient(45deg,#ff4b8b,#ff9acb);
+    position: relative;
+    border-radius: 15px;
+    box-shadow: 0 30px 50px rgba(0,0,0,.6);
+    animation: float 3s infinite ease-in-out;
+}
+
+.gift:before {
+    content:"";
+    position:absolute;
+    left:75px;
+    top:-40px;
+    width:30px;
+    height:190px;
+    background:#ffd1e6;
+}
+
+.gift:after {
+    content:"";
+    position:absolute;
+    top:55px;
+    left:0;
+    width:180px;
+    height:35px;
+    background:#ffd1e6;
+}
+
+@keyframes float {
+    50% {transform:translateY(-15px);}
+}
+
+button {
+    margin-top:40px;
+    padding:20px 40px;
+    font-size:1.5rem;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background:#ff4b8b;
+    color:white;
+    box-shadow:0 10px 30px #000;
+    display:none;
+}
+
+button:hover {
+    transform:scale(1.05);
+}
+
+#letter {
+    display:none;
+    position:absolute;
+    width:90%;
+    max-width:700px;
+    background:#fff5ee;
+    color:#3b1b2b;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 20px 60px black;
+    font-size:1.2rem;
+    line-height:1.6;
+    text-align:left;
+}
+
+.envelope {
+    animation: open 1s forwards;
+}
+
+@keyframes open {
+    from {transform:scale(.2) rotateX(90deg); opacity:0;}
+    to {transform:scale(1); opacity:1;}
+}
+
+#text {
+    white-space:pre-wrap;
+    overflow:hidden;
+    border-right:2px solid;
+}
+
+.particle {
+    position:absolute;
+    font-size:30px;
+    animation: explode 3s linear forwards;
+}
+
+@keyframes explode {
+    from {
+        transform:translate(0,0) scale(1);
+        opacity:1;
+    }
+    to {
+        transform:translate(var(--x),var(--y)) scale(.2);
+        opacity:0;
+    }
+}
+
+.firework {
+    position:absolute;
+    font-size:40px;
+    animation:fire 3s infinite;
+}
+
+@keyframes fire {
+    50% {transform:scale(1.5);opacity:.5;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+    <h1>Für Tati ❤️</h1>
+
+    <div id="countdown"></div>
+
+    <div class="gift"></div>
+
+    <button id="openBtn">
+        🎁 Geschenk öffnen
+    </button>
+</div>
+
+
+<div id="letter">
+    <div id="text"></div>
+</div>
+
+
+<audio id="music" src="musik.mp3"></audio>
+
+
+<script>
+
+const target = new Date("2026-07-30T12:00:00").getTime();
+
+const countdown = document.getElementById("countdown");
+const button = document.getElementById("openBtn");
+
+
+let unlocked=false;
+
+let timer=setInterval(()=>{
+
+    let now=new Date().getTime();
+    let diff=target-now;
+
+    if(diff<=0){
+        clearInterval(timer);
+        countdown.innerHTML="🎉 Dein Geschenk wartet!";
+        button.style.display="inline-block";
+        unlocked=true;
+        return;
+    }
+
+    let d=Math.floor(diff/(1000*60*60*24));
+    let h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    let m=Math.floor((diff%(1000*60*60))/(1000*60));
+    let s=Math.floor((diff%(1000*60))/1000);
+
+    countdown.innerHTML=
+    `${d} Tage ${h} Stunden ${m} Minuten ${s} Sekunden`;
+
+},1000);
+
+
+
+button.onclick=()=>{
+
+    if(!unlocked)return;
+
+    document.getElementById("music").play().catch(()=>{});
+
+    explosion();
+
+    setTimeout(()=>{
+        document.querySelector(".container").style.display="none";
+
+        let letter=document.getElementById("letter");
+        letter.style.display="block";
+        letter.classList.add("envelope");
+
+        typeWriter();
+
+    },1500);
+
+};
+
+
+
+function explosion(){
+
+    for(let i=0;i<120;i++){
+
+        let p=document.createElement("div");
+        p.className="particle";
+
+        let items=["❤️","💖","🎉","✨","💥","🎁","💕"];
+
+        p.innerHTML=items[Math.floor(Math.random()*items.length)];
+
+        p.style.left="50%";
+        p.style.top="50%";
+
+        p.style.setProperty("--x",
+        (Math.random()*800-400)+"px");
+
+        p.style.setProperty("--y",
+        (Math.random()*800-400)+"px");
+
+        document.body.appendChild(p);
+
+        setTimeout(()=>p.remove(),3000);
+    }
+
+
+    for(let i=0;i<10;i++){
+        let f=document.createElement("div");
+        f.className="firework";
+        f.innerHTML="🎆";
+        f.style.left=Math.random()*90+"%";
+        f.style.top=Math.random()*80+"%";
+        document.body.appendChild(f);
+    }
+
+}
+
+
+
+const message=`Hey Mausinchen,
+
+ich habe ausnahmsweise mal einen Geburtstag nicht vergessen. 😄
+
+Eigentlich wollte ich an deinem Geburtstag da sein und dich überraschen, aber leider sind mir die Franzosen dazwischengekommen.
+
+Deshalb musste ich dein Geschenk dieses Jahr schon zum zweiten Mal umplanen – aber daran hast du dich ja mittlerweile schon gewöhnt. 😅
+
+Die Franzosen haben sich allerdings großzügig bereit erklärt, das wiedergutzumachen:
+
+Du bekommst einen ganzen Tag mit uns beiden – an einem Datum deiner Wahl (ab nach meinem Urlaub).
+
+Und glaub mir, dieser Tag hat einiges zu bieten!
+
+Es gibt nur zwei kleine Bedingungen:
+
+• Clara Maus braucht einen stressresistenten Betreuer – von ca. 10 Uhr morgens bis ungefähr 4/5 Uhr am nächsten Morgen.
+
+• Du darfst den Startpunkt unseres Tages aussuchen.
+
+Das Wetter spielt dabei übrigens überhaupt keine Rolle.
+
+Alles, was du mitbringen musst, sind gute Laune, ein leerer Kopf und die Bereitschaft für jede Menge Überraschungen. 😉
+
+Happy Birthday! 🎈`;
+
+let index=0;
+
+function typeWriter(){
+
+    let box=document.getElementById("text");
+
+    let interval=setInterval(()=>{
+
+        box.innerHTML+=message[index];
+
+        index++;
+
+        if(index>=message.length)
+            clearInterval(interval);
+
+    },35);
+
+}
+
+</script>
+
+</body>
+</html>
